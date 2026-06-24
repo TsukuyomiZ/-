@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>混沌開初・世界物語</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<div class="scene" id="scene-origin"></div>
+
+<div class="scene wrap" id="scene-reveal">
+  <div class="reveal-text" id="revealText"></div>
+  <div class="gain-title">— 獲得技能組 —</div>
+  <div class="skill-list" id="skillList"></div>
+  <button class="big-btn" id="enterBtn">睜眼・踏上遭遇之路</button>
+</div>
+
+<div class="scene wrap" id="scene-map">
+  <div class="map-head">
+    <span class="map-title serif">遭遇之路<i class="map-seal">緣</i></span>
+    <span class="map-hp">生命 <b id="mapHp">120</b> <span class="map-hp-slash">/</span> <span id="mapHpMax">120</span></span>
+  </div>
+  <div class="map-sub">— 霧鎖前路，步步皆緣 —</div>
+  <div class="map-legend" id="mapLegend"></div>
+  <div class="map" id="map"></div>
+</div>
+
+<div class="scene wrap" id="scene-event">
+  <div class="event-title serif" id="evTitle" style="font-size:1.4rem;letter-spacing:.2em;"></div>
+  <div class="reveal-text" id="evText"></div>
+  <div class="choices" id="evChoices" style="max-width:520px;"></div>
+</div>
+
+<div class="scene wrap" id="scene-rest">
+  <div class="reveal-text" id="restText" style="text-align:center;"></div>
+  <button class="big-btn" id="restBtn"></button>
+</div>
+
+<div class="scene wrap" id="scene-battle">
+  <div class="enemy" id="enemy">
+    <div class="top"><span class="name serif" id="enemyName">噬氣蟲</span>
+      <span class="hpnum"><span id="ehp">24</span> / <span id="emax">24</span></span></div>
+    <div class="bar"><i class="hpfill" id="hpFill"></i></div>
+    <div class="intent">
+      <span class="pill" id="intentPill">意圖：啃咬 8</span>
+      <span class="tag corrode" id="corrodeTag" style="display:none">腐蝕 ×<span id="corrodeN">0</span></span>
+    </div>
+  </div>
+
+  <div class="stage" id="stage"></div>
+
+  <div class="player" id="player">
+    <div class="row hp-line"><span class="label serif">生命</span>
+      <span class="num"><b id="hp">120</b> / <span id="hpMax">120</span></span></div>
+    <div class="bar"><i class="hpmefill" id="hpMeFill"></i></div>
+    <div class="row qi-line"><span class="label serif">內力</span>
+      <span class="num"><b id="qi">100</b> / <span id="qiMax">100</span></span></div>
+    <div class="bar"><i class="qifill" id="qiFill"></i></div>
+  </div>
+
+  <div class="log" id="log"></div>
+  <div class="hand" id="hand"></div>
+  <div class="controls"><button class="breathe" id="breatheBtn">吐納（+15 內・敵人趁機行動）</button></div>
+</div>
+
+<div class="overlay" id="overlay">
+  <div><h2 id="overTitle"></h2><p id="overSub"></p><button onclick="location.reload()">回到初動</button></div>
+</div>
+
+<!-- 第三方動畫函式庫 -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+
+<!-- Model：純資料 -->
+<script src="js/data/enemies.js"></script>
+<script src="js/data/origins.js"></script>
+<script src="js/data/events.js"></script>
+
+<!-- 核心：狀態 + 共用 UI -->
+<script src="js/core/state.js"></script>
+<script src="js/core/ui.js"></script>
+
+<!-- Controller：各場景（battle 需先於 map 載入，map 會呼叫它） -->
+<script src="js/scenes/battle.js"></script>
+<script src="js/scenes/rest.js"></script>
+<script src="js/scenes/event.js"></script>
+<script src="js/scenes/map.js"></script>
+<script src="js/scenes/origin.js"></script>
+
+<!-- 啟動入口 -->
+<script src="js/main.js"></script>
+</body>
+</html>
